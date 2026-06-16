@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reserve a table at Liido Restaurant & Seafood - Book your dining experience at Mogadishu's finest restaurant.">
+    <title>Reservation | Liido Restaurant & Seafood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        somali: { blue: '#003893', 'blue-dark': '#002066', 'blue-light': '#4169E1', sky: '#6CB4EE' },
+                        gold: { DEFAULT: '#D4AF37', light: '#F0D060', dark: '#B8960C' },
+                    },
+                    fontFamily: { display: ['Playfair Display', 'serif'], body: ['Inter', 'sans-serif'], somali: ['Amiri', 'serif'] },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-white font-body transition-colors duration-500">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-somali-blue transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-4 group">
+                    <div class="w-14 h-14 relative"><svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="48" fill="none" stroke="url(#goldGradR)" stroke-width="1.5" opacity="0.5"/><circle cx="50" cy="50" r="38" fill="url(#goldGradR)"/><g transform="translate(50,42)" fill="white"><path d="M-12,-15 L-12,15 M-16,-15 L-16,-5 Q-16,0 -12,0 M-8,-15 L-8,-5 Q-8,0 -12,0" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M10,-15 L10,15 M10,-15 Q16,-10 16,0 L10,5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><circle cx="50" cy="78" r="2" fill="white" opacity="0.8"/><defs><linearGradient id="goldGradR" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#F0D060"/><stop offset="50%" style="stop-color:#D4AF37"/><stop offset="100%" style="stop-color:#B8960C"/></linearGradient></defs></svg></div>
+                    <div><h1 class="font-display text-2xl font-bold text-white leading-none tracking-[0.15em]">LIIDO</h1><div class="flex items-center gap-1 mt-0.5"><div class="h-px w-4 bg-gradient-to-r from-transparent to-gold/60"></div><p class="text-[9px] text-gold tracking-[0.25em] uppercase font-light">Restaurant & Seafood</p><div class="h-px w-4 bg-gradient-to-l from-transparent to-gold/60"></div></div></div>
+                </a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Home</a>
+                    <a href="about.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">About</a>
+                    <a href="menu.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Menu</a>
+                    <a href="gallery.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Gallery</a>
+                    <a href="testimonials.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Reviews</a>
+                    <a href="contact.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center bg-white/10 backdrop-blur-sm rounded-full p-1">
+                        <button id="langEN" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-gold text-white" data-lang="en">EN</button>
+                        <button id="langSO" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold transition-all text-white/60" data-lang="so">SO</button>
+                    </div>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-gold/20 transition-all"><i class="fas fa-moon" id="themeIcon"></i></button>
+                    <a href="reservation.html" class="hidden sm:inline-flex px-5 py-2.5 bg-gold text-white rounded-full text-sm font-semibold hover:bg-gold-dark transition-all hover:scale-105 shadow-lg shadow-gold/25">Reserve</a>
+                    <button id="mobileToggle" class="lg:hidden w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white"><i class="fas fa-bars" id="mobileIcon"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="lg:hidden max-h-0 overflow-hidden transition-all duration-500 bg-somali-blue-dark/95 backdrop-blur-xl">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Home</a>
+                <a href="about.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">About</a>
+                <a href="menu.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Menu</a>
+                <a href="gallery.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Gallery</a>
+                <a href="testimonials.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Reviews</a>
+                <a href="contact.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Contact</a>
+                <a href="reservation.html" class="block bg-gold text-white text-center py-3 rounded-xl text-sm font-semibold mt-4">Reserve a Table</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-somali-blue via-somali-blue-dark to-blue-950 relative overflow-hidden">
+        <div class="absolute inset-0"><div class="absolute top-20 left-20 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <span class="text-gold font-semibold text-sm tracking-widest uppercase">Reservations</span>
+                <h1 class="font-display text-5xl sm:text-6xl font-bold mt-3 mb-4 text-white">Reserve Your <span class="text-gold">Perfect Table</span></h1>
+                <p class="text-white/60 max-w-2xl mx-auto">Secure your spot at Mogadishu's most exclusive dining destination.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section class="py-24 bg-white dark:bg-gray-950 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <!-- Info -->
+                <div class="reveal-left">
+                    <h2 class="font-display text-3xl font-bold mb-6 dark:text-white">Book Your <span class="text-gold">Experience</span></h2>
+                    <p class="text-gray-500 dark:text-white/50 leading-relaxed mb-8">Whether it's a romantic dinner, family gathering, or business meeting, we'll make it unforgettable.</p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold/10 rounded-2xl flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-gold"></i></div>
+                            <div><p class="font-semibold dark:text-white">Opening Hours</p><p class="text-gray-500 dark:text-white/40 text-sm">8:00 AM - 11:00 PM</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold/10 rounded-2xl flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-gold"></i></div>
+                            <div><p class="font-semibold dark:text-white">Call Us</p><p class="text-gray-500 dark:text-white/40 text-sm">+252 61 555 1234</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold/10 rounded-2xl flex items-center justify-center flex-shrink-0"><i class="fas fa-location-dot text-gold"></i></div>
+                            <div><p class="font-semibold dark:text-white">Location</p><p class="text-gray-500 dark:text-white/40 text-sm">Liido Beach, Mogadishu, Somalia</p></div>
+                        </div>
+                    </div>
+                    <div class="bg-gold/10 rounded-2xl p-6 border border-gold/20">
+                        <h3 class="font-semibold text-lg mb-2 dark:text-white">WhatsApp Quick Booking</h3>
+                        <p class="text-gray-500 dark:text-white/40 text-sm mb-4">Book instantly via WhatsApp</p>
+                        <a href="https://wa.me/252615551234?text=Hello%2C%20I%20would%20like%20to%20reserve%20a%20table" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition-all">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            Book via WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="reveal-right">
+                    <div class="bg-gray-50 dark:bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-gray-100 dark:border-white/10 shadow-xl">
+                        <h3 class="font-display text-2xl font-bold mb-6 dark:text-white">Book a Table</h3>
+                        <form id="reservationForm" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 dark:text-white/70">Full Name</label>
+                                    <input type="text" required class="w-full px-4 py-3 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all dark:text-white" placeholder="Your name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 dark:text-white/70">Phone</label>
+                                    <input type="tel" required class="w-full px-4 py-3 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all dark:text-white" placeholder="+252">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 dark:text-white/70">Date</label>
+                                    <input type="date" required class="w-full px-4 py-3 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all dark:text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 dark:text-white/70">Time</label>
+                                    <select required class="w-full px-4 py-3 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all dark:text-white">
+                                        <option value="">Select time</option>
+                                        <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+                                        <option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 dark:text-white/70">Guests</label>
+                                    <select required class="w-full px-4 py-3 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all dark:text-white">
+                                        <option value="">Select guests</option>
+                                        <option>1 Person</option><option>2 People</option><option>3 People</option>
+                                        <option>4 People</option><option>5 People</option><option>6+ People</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 dark:text-white/70">Occasion</label>
+                                    <select class="w-full px-4 py-3 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all dark:text-white">
+                                        <option value="">Select occasion</option>
+                                        <option>Birthday</option><option>Anniversary</option><option>Business</option><option>Date</option><option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 dark:text-white/70">Special Requests</label>
+                                <textarea rows="3" class="w-full px-4 py-3 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all dark:text-white resize-none" placeholder="Any dietary requirements or special requests..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-gold text-white rounded-xl font-semibold hover:bg-gold-dark transition-all hover:scale-[1.02] shadow-lg shadow-gold/25 flex items-center justify-center gap-2">
+                                <i class="fas fa-calendar-check"></i>
+                                Confirm Reservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-somali-blue-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1"><div class="flex items-center gap-4 mb-4"><div class="w-12 h-12 relative"><svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="38" fill="url(#goldGradRF)"/><g transform="translate(50,42)" fill="white"><path d="M-12,-15 L-12,15 M-16,-15 L-16,-5 Q-16,0 -12,0 M-8,-15 L-8,-5 Q-8,0 -12,0" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M10,-15 L10,15 M10,-15 Q16,-10 16,0 L10,5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><circle cx="50" cy="78" r="2" fill="white" opacity="0.8"/><defs><linearGradient id="goldGradRF" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#F0D060"/><stop offset="50%" style="stop-color:#D4AF37"/><stop offset="100%" style="stop-color:#B8960C"/></linearGradient></defs></svg></div><div><h3 class="font-display text-xl font-bold tracking-[0.15em]">LIIDO</h3><div class="flex items-center gap-1"><div class="h-px w-3 bg-gradient-to-r from-transparent to-gold/60"></div><p class="text-gold text-[9px] tracking-[0.25em] uppercase font-light">Restaurant & Seafood</p><div class="h-px w-3 bg-gradient-to-l from-transparent to-gold/60"></div></div></div></div></div>
+                <div><h4 class="font-semibold text-lg mb-4">Quick Links</h4><ul class="space-y-3"><li><a href="index.html" class="text-white/50 hover:text-gold transition-colors text-sm">Home</a></li><li><a href="menu.html" class="text-white/50 hover:text-gold transition-colors text-sm">Menu</a></li><li><a href="contact.html" class="text-white/50 hover:text-gold transition-colors text-sm">Contact</a></li></ul></div>
+                <div><h4 class="font-semibold text-lg mb-4">Hours</h4><ul class="space-y-3 text-sm text-white/50"><li class="flex justify-between"><span>Mon-Thu</span><span>8AM-10PM</span></li><li class="flex justify-between"><span>Fri-Sat</span><span>8AM-11PM</span></li></ul></div>
+                <div><h4 class="font-semibold text-lg mb-4">Follow Us</h4><div class="flex gap-3"><a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-gold transition-all"><i class="fab fa-facebook-f"></i></a><a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-gold transition-all"><i class="fab fa-instagram"></i></a></div></div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center"><p class="text-white/40 text-sm">&copy; 2024 Liido Restaurant & Seafood. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/252615551234" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30 hover:scale-110 transition-all"><i class="fab fa-whatsapp text-2xl"></i></a>
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-gold rounded-full flex items-center justify-center text-white shadow-lg shadow-gold/30 opacity-0 pointer-events-none hover:scale-110 transition-all"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-[9998] bg-black/60 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 max-w-md mx-4 text-center transform scale-90 transition-transform duration-300">
+            <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6"><i class="fas fa-check text-3xl text-green-500"></i></div>
+            <h3 class="font-display text-2xl font-bold mb-3 dark:text-white">Reservation Confirmed!</h3>
+            <p class="text-gray-500 dark:text-white/50 mb-6">Thank you for choosing Liido Restaurant. We'll confirm your reservation shortly via WhatsApp or phone.</p>
+            <button id="closeModal" class="px-8 py-3 bg-gold text-white rounded-xl font-semibold hover:bg-gold-dark transition-all">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

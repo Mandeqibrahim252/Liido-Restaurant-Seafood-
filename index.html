@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Liido Restaurant & Seafood - Premium Somali cuisine in Mogadishu. Experience authentic Somali dishes, fresh seafood, and luxury dining by Liido Beach.">
+    <meta name="keywords" content="Somali restaurant, Mogadishu dining, Liido Beach, seafood, Somali cuisine, Bariis iyo Hilib, premium dining Somalia">
+    <meta name="author" content="Liido Restaurant & Seafood">
+    <meta property="og:title" content="Liido Restaurant & Seafood - Mogadishu's Finest Dining">
+    <meta property="og:description" content="Premium Somali cuisine and fresh seafood by Liido Beach, Mogadishu.">
+    <meta property="og:type" content="website">
+    <title>Liido Restaurant & Seafood | Mogadishu's Premium Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        somali: { blue: '#003893', 'blue-dark': '#002066', 'blue-light': '#4169E1', sky: '#6CB4EE' },
+                        gold: { DEFAULT: '#D4AF37', light: '#F0D060', dark: '#B8960C', 50: 'rgba(212,175,55,0.05)', 100: 'rgba(212,175,55,0.1)', 200: 'rgba(212,175,55,0.2)' },
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                        somali: ['Amiri', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+        @keyframes shimmer { 0%,100%{opacity:0.5} 50%{opacity:1} }
+        @keyframes pulseSoft { 0%,100%{transform:scale(1);opacity:0.5} 50%{transform:scale(1.05);opacity:0.8} }
+        @keyframes gradientMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .gradient-animate { background-size: 200% 200%; animation: gradientMove 8s ease infinite; }
+        .hero-bg { background: linear-gradient(135deg, #002066 0%, #003893 25%, #001a4d 50%, #003893 75%, #002066 100%); background-size: 400% 400%; animation: gradientMove 15s ease infinite; }
+        .gold-shine { background: linear-gradient(90deg, #D4AF37 0%, #F0D060 50%, #D4AF37 100%); background-size: 200% auto; animation: shimmer 3s linear infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+        .text-stroke { -webkit-text-stroke: 1px rgba(212,175,55,0.3); -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-white font-body transition-colors duration-500 overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-somali-blue-dark flex items-center justify-center transition-all duration-700">
+        <div class="text-center">
+            <div class="relative w-32 h-32 mx-auto mb-8">
+                <div class="absolute inset-0 border border-gold/20 rounded-full animate-spin-slow"></div>
+                <div class="absolute inset-3 border border-t-gold border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-20 h-20">
+                        <circle cx="50" cy="50" r="38" fill="url(#goldGradientPre)"/>
+                        <path d="M15,55 Q25,45 35,55 Q45,65 55,55 Q65,45 75,55 Q85,65 90,55" fill="none" stroke="white" stroke-width="2" opacity="0.3"/>
+                        <path d="M15,60 Q25,50 35,60 Q45,70 55,60 Q65,50 75,60 Q85,70 90,60" fill="none" stroke="white" stroke-width="1.5" opacity="0.2"/>
+                        <g transform="translate(50,42)" fill="white">
+                            <path d="M-12,-15 L-12,15 M-16,-15 L-16,-5 Q-16,0 -12,0 M-8,-15 L-8,-5 Q-8,0 -12,0" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                            <path d="M10,-15 L10,15 M10,-15 Q16,-10 16,0 L10,5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <circle cx="50" cy="78" r="2" fill="white" opacity="0.8"/>
+                        <defs>
+                            <linearGradient id="goldGradientPre" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#F0D060"/>
+                                <stop offset="50%" style="stop-color:#D4AF37"/>
+                                <stop offset="100%" style="stop-color:#B8960C"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+            <div class="overflow-hidden">
+                <p class="text-white font-display text-4xl tracking-[0.4em] animate-fadeInUp">LIIDO</p>
+            </div>
+            <div class="mt-3 h-px w-40 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+            <p class="text-gold/70 text-[11px] mt-4 tracking-[0.5em] uppercase font-light">Restaurant & Seafood</p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-4 group">
+                    <div class="relative">
+                        <!-- Logo Icon -->
+                        <div class="w-16 h-16 relative">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <!-- Outer ring -->
+                                <circle cx="50" cy="50" r="48" fill="none" stroke="url(#goldGradient)" stroke-width="1.5" opacity="0.5"/>
+                                <!-- Inner decorative circle -->
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="url(#goldGradient)" stroke-width="0.5" opacity="0.3"/>
+                                <!-- Main background -->
+                                <circle cx="50" cy="50" r="38" fill="url(#goldGradient)"/>
+                                <!-- Wave pattern (ocean) -->
+                                <path d="M15,55 Q25,45 35,55 Q45,65 55,55 Q65,45 75,55 Q85,65 90,55" fill="none" stroke="white" stroke-width="2" opacity="0.3"/>
+                                <path d="M15,60 Q25,50 35,60 Q45,70 55,60 Q65,50 75,60 Q85,70 90,60" fill="none" stroke="white" stroke-width="1.5" opacity="0.2"/>
+                                <!-- Fork & Knife icon -->
+                                <g transform="translate(50,42)" fill="white">
+                                    <!-- Fork -->
+                                    <path d="M-12,-15 L-12,15 M-16,-15 L-16,-5 Q-16,0 -12,0 M-8,-15 L-8,-5 Q-8,0 -12,0" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                    <!-- Knife -->
+                                    <path d="M10,-15 L10,15 M10,-15 Q16,-10 16,0 L10,5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                </g>
+                                <!-- Star accent -->
+                                <circle cx="50" cy="78" r="2" fill="white" opacity="0.8"/>
+                                <defs>
+                                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#F0D060"/>
+                                        <stop offset="50%" style="stop-color:#D4AF37"/>
+                                        <stop offset="100%" style="stop-color:#B8960C"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <!-- Glow effect -->
+                            <div class="absolute inset-0 bg-gold/20 rounded-full blur-xl group-hover:bg-gold/30 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="font-display text-3xl font-bold text-white leading-none tracking-[0.15em]">LIIDO</h1>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="h-px w-6 bg-gradient-to-r from-transparent to-gold/60"></div>
+                            <p class="text-[10px] text-gold tracking-[0.3em] uppercase font-light">Restaurant & Seafood</p>
+                            <div class="h-px w-6 bg-gradient-to-l from-transparent to-gold/60"></div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="nav-link px-4 py-2 text-white/80 hover:text-gold text-sm font-medium transition-all rounded-full hover:bg-white/5" data-en="Home" data-so="Guriga">Home</a>
+                    <a href="about.html" class="nav-link px-4 py-2 text-white/80 hover:text-gold text-sm font-medium transition-all rounded-full hover:bg-white/5" data-en="About" data-so="Ku Saabsan">About</a>
+                    <a href="menu.html" class="nav-link px-4 py-2 text-white/80 hover:text-gold text-sm font-medium transition-all rounded-full hover:bg-white/5" data-en="Menu" data-so="Liisiga">Menu</a>
+                    <a href="gallery.html" class="nav-link px-4 py-2 text-white/80 hover:text-gold text-sm font-medium transition-all rounded-full hover:bg-white/5" data-en="Gallery" data-so="Galarii">Gallery</a>
+                    <a href="testimonials.html" class="nav-link px-4 py-2 text-white/80 hover:text-gold text-sm font-medium transition-all rounded-full hover:bg-white/5" data-en="Reviews" data-so="Faalooyin">Reviews</a>
+                    <a href="contact.html" class="nav-link px-4 py-2 text-white/80 hover:text-gold text-sm font-medium transition-all rounded-full hover:bg-white/5" data-en="Contact" data-so="Xiriir">Contact</a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center bg-white/10 backdrop-blur-sm rounded-full p-1 border border-white/10">
+                        <button id="langEN" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold transition-all" data-lang="en">EN</button>
+                        <button id="langSO" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold transition-all" data-lang="so">SO</button>
+                    </div>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-gold/20 transition-all border border-white/10">
+                        <i class="fas fa-moon text-sm" id="themeIcon"></i>
+                    </button>
+                    <a href="reservation.html" class="hidden sm:inline-flex px-5 py-2.5 bg-gradient-to-r from-gold to-gold-dark text-white rounded-full text-sm font-semibold hover:shadow-lg hover:shadow-gold/30 transition-all hover:scale-105">
+                        <span data-en="Reserve" data-so="Kaydso">Reserve</span>
+                    </a>
+                    <button id="mobileToggle" class="lg:hidden w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white border border-white/10">
+                        <i class="fas fa-bars text-sm" id="mobileIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="lg:hidden max-h-0 overflow-hidden transition-all duration-500 bg-somali-blue-dark/95 backdrop-blur-xl border-t border-white/5">
+            <div class="px-4 py-6 space-y-2">
+                <a href="index.html" class="block text-gold py-3 px-4 text-sm font-medium rounded-xl bg-gold/10 mobile-nav-link">Home</a>
+                <a href="about.html" class="block text-white/70 hover:text-gold hover:bg-white/5 py-3 px-4 text-sm font-medium rounded-xl transition-all mobile-nav-link">About</a>
+                <a href="menu.html" class="block text-white/70 hover:text-gold hover:bg-white/5 py-3 px-4 text-sm font-medium rounded-xl transition-all mobile-nav-link">Menu</a>
+                <a href="gallery.html" class="block text-white/70 hover:text-gold hover:bg-white/5 py-3 px-4 text-sm font-medium rounded-xl transition-all mobile-nav-link">Gallery</a>
+                <a href="testimonials.html" class="block text-white/70 hover:text-gold hover:bg-white/5 py-3 px-4 text-sm font-medium rounded-xl transition-all mobile-nav-link">Reviews</a>
+                <a href="contact.html" class="block text-white/70 hover:text-gold hover:bg-white/5 py-3 px-4 text-sm font-medium rounded-xl transition-all mobile-nav-link">Contact</a>
+                <a href="reservation.html" class="block bg-gradient-to-r from-gold to-gold-dark text-white text-center py-3 rounded-xl text-sm font-semibold mt-4">Reserve a Table</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden hero-bg">
+        <!-- Decorative Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl animate-pulse-soft"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-pulse-soft" style="animation-delay: 2s"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-gold/5 rounded-full animate-spin-slow"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/3 rounded-full animate-spin-slow" style="animation-direction: reverse"></div>
+            <!-- Grid pattern -->
+            <div class="absolute inset-0 opacity-[0.02]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23D4AF37&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+
+        <!-- Wave Bottom -->
+        <div class="absolute bottom-0 left-0 right-0 h-32 overflow-hidden">
+            <svg class="absolute bottom-0 w-full" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" style="height:80px">
+                <path d="M0,80 C360,120 720,40 1080,80 C1260,100 1380,60 1440,80 L1440,120 L0,120 Z" fill="rgba(212,175,55,0.05)"/>
+                <path d="M0,100 C360,60 720,100 1080,60 C1260,40 1380,80 1440,60 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.02)"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Content -->
+                <div class="hero-content">
+                    <div class="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-5 py-2.5 mb-8 animate-fadeInUp">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+                        </span>
+                        <span class="text-gold/90 text-sm font-light tracking-wide" data-en="Welcome to Mogadishu's Finest" data-so="Ku soo dhawoow Mogadishu-ka ugu fiican">Welcome to Mogadishu's Finest</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-[0.95] mb-8 animate-fadeInUp" style="animation-delay: 0.1s">
+                        <span class="block" data-en="Liido" data-so="Liido">Liido</span>
+                        <span class="block gold-shine" data-en="Restaurant" data-so="Macmiilka">Restaurant</span>
+                        <span class="block text-3xl sm:text-4xl lg:text-5xl text-white/40 font-light mt-2 italic" data-en="& Seafood" data-so="iyo Khudaar Badda">& Seafood</span>
+                    </h1>
+
+                    <p class="text-white/50 text-lg max-w-lg mb-10 leading-relaxed font-light animate-fadeInUp" style="animation-delay: 0.2s" data-en="Experience the authentic flavors of Somalia, where tradition meets luxury. Fresh seafood from the Indian Ocean, served with the warmth of Somali hospitality." data-so="Waxaad ku raaxaysan kartaa dhadhanka dhabta ah ee Soomaaliya, halkaas oo dhaqanka uu la kulmo quruxda. Khudaar badda cusub ee Badda Hindiya.">
+                        Experience the authentic flavors of Somalia, where tradition meets luxury. Fresh seafood from the Indian Ocean, served with the warmth of Somali hospitality.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-12 animate-fadeInUp" style="animation-delay: 0.3s">
+                        <a href="menu.html" class="group px-8 py-4 bg-gradient-to-r from-gold to-gold-dark text-white rounded-full font-semibold hover:shadow-xl hover:shadow-gold/30 transition-all duration-300 flex items-center gap-3">
+                            <span data-en="Explore Menu" data-so="Fiiri Liisiga">Explore Menu</span>
+                            <i class="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="reservation.html" class="px-8 py-4 border border-white/20 text-white rounded-full font-semibold hover:border-gold/50 hover:text-gold transition-all duration-300 backdrop-blur-sm flex items-center gap-3">
+                            <i class="fas fa-calendar-check text-sm"></i>
+                            <span data-en="Book Table" data-so="Kaydso Meel">Book Table</span>
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="flex gap-8 animate-fadeInUp" style="animation-delay: 0.4s">
+                        <div class="text-center">
+                            <p class="text-4xl font-bold gold-shine font-display">15+</p>
+                            <p class="text-white/40 text-xs mt-1 tracking-wide" data-en="Years" data-so="Sanado">Years</p>
+                        </div>
+                        <div class="w-px bg-white/10"></div>
+                        <div class="text-center">
+                            <p class="text-4xl font-bold gold-shine font-display">50+</p>
+                            <p class="text-white/40 text-xs mt-1 tracking-wide" data-en="Dishes" data-so="Cuntooyin">Dishes</p>
+                        </div>
+                        <div class="w-px bg-white/10"></div>
+                        <div class="text-center">
+                            <p class="text-4xl font-bold gold-shine font-display">4.9</p>
+                            <p class="text-white/40 text-xs mt-1 tracking-wide" data-en="Rating" data-so="Qiimayn">Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - Hero Image -->
+                <div class="relative hidden lg:flex justify-center items-center animate-fadeInRight" style="animation-delay: 0.3s">
+                    <div class="relative">
+                        <!-- Main Circle -->
+                        <div class="w-[450px] h-[450px] rounded-full bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm border border-white/10 flex items-center justify-center animate-float">
+                            <div class="w-[360px] h-[360px] rounded-full bg-gradient-to-br from-gold/10 to-gold/5 border border-gold/20 flex items-center justify-center">
+                                <div class="w-[280px] h-[280px] rounded-full overflow-hidden border-4 border-gold/30 shadow-2xl shadow-gold/20">
+                                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=500&fit=crop" alt="Premium Dining" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Cards -->
+                        <div class="absolute -top-6 -right-6 glass-card rounded-2xl p-4 border border-white/10 animate-float" style="animation-delay: 1s">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-gold/20 to-gold/5 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-fish text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-semibold" data-en="Fresh Seafood" data-so="Khudaar Badda Cusub">Fresh Seafood</p>
+                                    <p class="text-white/40 text-xs" data-en="Daily catch" data-so="Qabasho maalinlaha ah">Daily catch</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-6 -left-6 glass-card rounded-2xl p-4 border border-white/10 animate-float" style="animation-delay: 2s">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-gold/20 to-gold/5 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-star text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-semibold" data-en="Premium Quality" data-so="Tayo Sare">Premium Quality</p>
+                                    <p class="text-white/40 text-xs" data-en="Since 2009" data-so="Tan iyo 2009">Since 2009</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute top-1/2 -right-12 glass-card rounded-2xl p-4 border border-white/10 animate-float" style="animation-delay: 3s">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-green-500/20 to-green-500/5 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-leaf text-green-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-semibold" data-en="Organic" data-so="Dabiici ah">Organic</p>
+                                    <p class="text-white/40 text-xs" data-en="Natural" data-so="Dabiici">Natural</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+            <span class="text-white/30 text-[10px] tracking-[0.3em] uppercase" data-en="Scroll" data-so="Guji">Scroll</span>
+            <div class="w-6 h-10 border border-white/20 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-3 bg-gold rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section class="py-24 bg-white dark:bg-gray-950 transition-colors duration-500 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="h-px w-8 bg-gold/50"></div>
+                    <span class="text-gold font-semibold text-xs tracking-[0.3em] uppercase" data-en="Featured" data-so="La soo koobay">Featured</span>
+                    <div class="h-px w-8 bg-gold/50"></div>
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold dark:text-white">
+                    <span data-en="Signature" data-so="Summadeenna">Signature</span>
+                    <span class="text-gold italic" data-en="Dishes" data-so="Cuntooyin"> Dishes</span>
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Bariis iyo Hilib -->
+                <div class="menu-item group reveal-up">
+                    <div class="bg-gray-50 dark:bg-white/5 rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 hover:border-gold/30 transition-all duration-500 hover:shadow-2xl hover:shadow-gold/10 hover:-translate-y-2">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&h=400&fit=crop" alt="Bariis iyo Hilib" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                            <div class="absolute top-4 left-4 bg-gold text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg shadow-gold/30" data-en="Popular" data-so="Caan ah">Popular</div>
+                            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm text-gray-900 text-lg font-bold px-4 py-2 rounded-2xl shadow-xl">$18</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold mb-2 dark:text-white" data-en="Bariis iyo Hilib" data-so="Bariis iyo Hilib">Bariis iyo Hilib</h3>
+                            <p class="text-gray-500 dark:text-white/40 text-sm leading-relaxed" data-en="Fragrant basmati rice slow-cooked with tender lamb, infused with traditional Somali spices." data-so="Bariis basmati qurux badan oo la kariyey hilib shaaha leh.">Fragrant basmati rice slow-cooked with tender lamb, infused with traditional Somali spices.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seafood Platter -->
+                <div class="menu-item group reveal-up" style="animation-delay: 0.1s">
+                    <div class="bg-gray-50 dark:bg-white/5 rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 hover:border-gold/30 transition-all duration-500 hover:shadow-2xl hover:shadow-gold/10 hover:-translate-y-2">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=600&h=400&fit=crop" alt="Seafood Platter" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                            <div class="absolute top-4 left-4 bg-gradient-to-r from-gold to-gold-dark text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg shadow-gold/30" data-en="Chef's Special" data-so="Gaarka Kaliyo">Chef's Special</div>
+                            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm text-gray-900 text-lg font-bold px-4 py-2 rounded-2xl shadow-xl">$35</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold mb-2 dark:text-white" data-en="Seafood Platter" data-so="Khudaar Badda">Seafood Platter</h3>
+                            <p class="text-gray-500 dark:text-white/40 text-sm leading-relaxed" data-en="A magnificent selection of fresh prawns, fish, calamari, and lobster." data-so="Doorasho qurux badan oo kalluun cusub, calamari, iyo lobster ah.">A magnificent selection of fresh prawns, fish, calamari, and lobster.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chicken Steak -->
+                <div class="menu-item group reveal-up" style="animation-delay: 0.2s">
+                    <div class="bg-gray-50 dark:bg-white/5 rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 hover:border-gold/30 transition-all duration-500 hover:shadow-2xl hover:shadow-gold/10 hover:-translate-y-2">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&h=400&fit=crop" alt="Chicken Steak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                            <div class="absolute top-4 left-4 bg-orange-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg" data-en="New" data-so="Cusub">New</div>
+                            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm text-gray-900 text-lg font-bold px-4 py-2 rounded-2xl shadow-xl">$22</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold mb-2 dark:text-white" data-en="Chicken Steak" data-so="Chicken Steak">Chicken Steak</h3>
+                            <p class="text-gray-500 dark:text-white/40 text-sm leading-relaxed" data-en="Juicy grilled chicken steak marinated in our signature spice blend." data-so="Digaag duban oo yari leh oo la marinayey isku dar xawaash summadeenna.">Juicy grilled chicken steak marinated in our signature spice blend.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal-up">
+                <a href="menu.html" class="inline-flex items-center gap-2 px-8 py-4 border-2 border-gold/30 text-gold rounded-full font-semibold hover:bg-gold hover:text-white transition-all duration-300 group">
+                    <span data-en="View Full Menu" data-so="Fiiri Liisiga Oo Dhan">View Full Menu</span>
+                    <i class="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview Section -->
+    <section class="py-24 bg-gray-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left">
+                    <div class="relative">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&h=700&fit=crop" alt="Fine Dining" class="w-full h-[500px] object-cover" loading="lazy">
+                        </div>
+                        <div class="absolute -bottom-8 -right-8 bg-gradient-to-br from-gold to-gold-dark rounded-3xl p-6 shadow-xl shadow-gold/30">
+                            <p class="text-white font-display text-4xl font-bold">15+</p>
+                            <p class="text-white/80 text-sm" data-en="Years of Excellence" data-so="Sanado Tayo ah">Years of Excellence</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div class="inline-flex items-center gap-2 mb-4">
+                        <div class="h-px w-8 bg-gold/50"></div>
+                        <span class="text-gold font-semibold text-xs tracking-[0.3em] uppercase" data-en="Our Story" data-so="Sheekadayada">Our Story</span>
+                        <div class="h-px w-8 bg-gold/50"></div>
+                    </div>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-6 dark:text-white leading-tight">
+                        <span data-en="A Legacy of" data-so="Dhaqanka">A Legacy of</span><br>
+                        <span class="text-gold italic" data-en="Somali Flavors" data-so="Dhadhanka Soomaaliya">Somali Flavors</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-white/50 leading-relaxed mb-6" data-en="Nestled along the pristine shores of Liido Beach, our restaurant brings together the rich culinary heritage of Somalia with contemporary fine dining." data-so="Waxaa ku yaalaa xeebaha nadiif ah ee Liido Beach, macmiilkayagu wuxuu isku daraa dhaxalga culus ee cuntada Soomaaliya.">
+                        Nestled along the pristine shores of Liido Beach, our restaurant brings together the rich culinary heritage of Somalia with contemporary fine dining.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3 p-4 bg-white dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
+                            <div class="w-10 h-10 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-fish text-gold"></i></div>
+                            <div><p class="font-semibold text-sm dark:text-white" data-en="Fresh Seafood" data-so="Khudaar Badda Cusub">Fresh Seafood</p><p class="text-xs text-gray-500 dark:text-white/40">Daily</p></div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 bg-white dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
+                            <div class="w-10 h-10 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-leaf text-gold"></i></div>
+                            <div><p class="font-semibold text-sm dark:text-white" data-en="Organic" data-so="Dabiici ah">Organic</p><p class="text-xs text-gray-500 dark:text-white/40">Natural</p></div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 bg-white dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
+                            <div class="w-10 h-10 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-gold"></i></div>
+                            <div><p class="font-semibold text-sm dark:text-white" data-en="Open Daily" data-so="Maalin kasta">Open Daily</p><p class="text-xs text-gray-500 dark:text-white/40">8AM - 11PM</p></div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 bg-white dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
+                            <div class="w-10 h-10 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-truck text-gold"></i></div>
+                            <div><p class="font-semibold text-sm dark:text-white" data-en="Delivery" data-so="Gaarsiin">Delivery</p><p class="text-xs text-gray-500 dark:text-white/40">City-wide</p></div>
+                        </div>
+                    </div>
+                    <a href="about.html" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gold to-gold-dark text-white rounded-full font-semibold hover:shadow-lg hover:shadow-gold/30 transition-all group">
+                        <span data-en="Learn More" data-so="Wax badan baro">Learn More</span>
+                        <i class="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Preview -->
+    <section class="py-24 bg-somali-blue relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-somali-blue-dark to-somali-blue"></div>
+        <div class="absolute top-20 left-20 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-72 h-72 bg-white/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal-up">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="h-px w-8 bg-gold/50"></div>
+                    <span class="text-gold font-semibold text-xs tracking-[0.3em] uppercase" data-en="Testimonials" data-so="Faalooyin">Testimonials</span>
+                    <div class="h-px w-8 bg-gold/50"></div>
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white">
+                    <span data-en="What Our" data-so="Waa Maxay">What Our</span>
+                    <span class="text-gold italic" data-en="Guests Say" data-so="Martida Sheegaan"> Guests Say</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="reveal-up">
+                    <div class="glass-card rounded-3xl p-8 border border-white/10 hover:border-gold/30 transition-all duration-500 h-full">
+                        <div class="flex gap-1 mb-4"><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i></div>
+                        <p class="text-white/60 leading-relaxed mb-6 italic font-light">"The best Somali restaurant I've ever visited. The Bariis iyo Hilib was absolutely divine."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-gold/20 to-gold/5 rounded-full flex items-center justify-center"><i class="fas fa-user text-gold text-sm"></i></div>
+                            <div><p class="font-semibold text-white text-sm">Ahmed Hassan</p><p class="text-white/40 text-xs">Local Guide</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-up" style="animation-delay: 0.1s">
+                    <div class="glass-card rounded-3xl p-8 border border-white/10 hover:border-gold/30 transition-all duration-500 h-full">
+                        <div class="flex gap-1 mb-4"><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i></div>
+                        <p class="text-white/60 leading-relaxed mb-6 italic font-light">"An extraordinary dining experience. The seafood platter was incredibly fresh."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-gold/20 to-gold/5 rounded-full flex items-center justify-center"><i class="fas fa-user text-gold text-sm"></i></div>
+                            <div><p class="font-semibold text-white text-sm">Fatima Omar</p><p class="text-white/40 text-xs">Food Blogger</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-up" style="animation-delay: 0.2s">
+                    <div class="glass-card rounded-3xl p-8 border border-white/10 hover:border-gold/30 transition-all duration-500 h-full">
+                        <div class="flex gap-1 mb-4"><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i><i class="fas fa-star text-gold text-sm"></i></div>
+                        <p class="text-white/60 leading-relaxed mb-6 italic font-light">"We celebrated our anniversary here and it was magical. Everything was exceptional."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-gold/20 to-gold/5 rounded-full flex items-center justify-center"><i class="fas fa-user text-gold text-sm"></i></div>
+                            <div><p class="font-semibold text-white text-sm">Mohamed Ali</p><p class="text-white/40 text-xs">Regular Guest</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal-up">
+                <a href="testimonials.html" class="inline-flex items-center gap-2 px-8 py-4 border border-gold/30 text-gold rounded-full font-semibold hover:bg-gold hover:text-white transition-all duration-300 group">
+                    <span data-en="Read More Reviews" data-so="Akhri Faalooyin Kale">Read More Reviews</span>
+                    <i class="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-white dark:bg-gray-950 transition-colors duration-500 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/5 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal-up">
+            <div class="bg-gradient-to-br from-somali-blue to-somali-blue-dark rounded-[3rem] p-12 sm:p-16 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+                <div class="relative z-10">
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
+                        <span data-en="Ready for a" data-so="Diyaar ma tahay">Ready for a</span><br>
+                        <span class="text-gold italic" data-en="Unique Experience?" data-so="Waaqic Gaar ah?">Unique Experience?</span>
+                    </h2>
+                    <p class="text-white/60 text-lg mb-8 max-w-xl mx-auto" data-en="Reserve your table now and embark on a culinary journey through the flavors of Somalia." data-so="Kaydso meelahaaga hadda oo ku bilaabo safar cunto ah oo ku saabsan dhadhanka Soomaaliya.">
+                        Reserve your table now and embark on a culinary journey through the flavors of Somalia.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="reservation.html" class="px-8 py-4 bg-gradient-to-r from-gold to-gold-dark text-white rounded-full font-semibold hover:shadow-xl hover:shadow-gold/30 transition-all duration-300 flex items-center gap-2">
+                            <i class="fas fa-calendar-check"></i>
+                            <span data-en="Reserve Now" data-so="Kaydso Hadda">Reserve Now</span>
+                        </a>
+                        <a href="https://wa.me/252615551234" target="_blank" class="px-8 py-4 bg-green-500 text-white rounded-full font-semibold hover:bg-green-600 transition-all duration-300 flex items-center gap-2">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span data-en="WhatsApp Us" data-so="Noo WhatsApp">WhatsApp Us</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-somali-blue-dark text-white pt-20 pb-8 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 relative">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" fill="none" stroke="url(#goldGradient2)" stroke-width="1.5" opacity="0.5"/>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="url(#goldGradient2)" stroke-width="0.5" opacity="0.3"/>
+                                <circle cx="50" cy="50" r="38" fill="url(#goldGradient2)"/>
+                                <path d="M15,55 Q25,45 35,55 Q45,65 55,55 Q65,45 75,55 Q85,65 90,55" fill="none" stroke="white" stroke-width="2" opacity="0.3"/>
+                                <path d="M15,60 Q25,50 35,60 Q45,70 55,60 Q65,50 75,60 Q85,70 90,60" fill="none" stroke="white" stroke-width="1.5" opacity="0.2"/>
+                                <g transform="translate(50,42)" fill="white">
+                                    <path d="M-12,-15 L-12,15 M-16,-15 L-16,-5 Q-16,0 -12,0 M-8,-15 L-8,-5 Q-8,0 -12,0" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                    <path d="M10,-15 L10,15 M10,-15 Q16,-10 16,0 L10,5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                </g>
+                                <circle cx="50" cy="78" r="2" fill="white" opacity="0.8"/>
+                                <defs>
+                                    <linearGradient id="goldGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#F0D060"/>
+                                        <stop offset="50%" style="stop-color:#D4AF37"/>
+                                        <stop offset="100%" style="stop-color:#B8960C"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold tracking-[0.15em]">LIIDO</h3>
+                            <div class="flex items-center gap-1"><div class="h-px w-3 bg-gradient-to-r from-transparent to-gold/60"></div><p class="text-gold text-[9px] tracking-[0.25em] uppercase font-light">Restaurant & Seafood</p><div class="h-px w-3 bg-gradient-to-l from-transparent to-gold/60"></div></div>
+                        </div>
+                    </div>
+                    <p class="text-white/40 text-sm leading-relaxed" data-en="Experience the finest Somali cuisine and fresh seafood at Liido Beach, Mogadishu." data-so="Waxaad ku raaxaysan kartaa cuntada Soomaaliya ee ugu fiican ee Liido Beach.">Experience the finest Somali cuisine and fresh seafood at Liido Beach, Mogadishu.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-6" data-en="Quick Links" data-so="Xidhiidhyo">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-white/40 hover:text-gold transition-colors text-sm" data-en="Home" data-so="Guriga">Home</a></li>
+                        <li><a href="about.html" class="text-white/40 hover:text-gold transition-colors text-sm" data-en="About Us" data-so="Ku Saabsan">About Us</a></li>
+                        <li><a href="menu.html" class="text-white/40 hover:text-gold transition-colors text-sm" data-en="Menu" data-so="Liisiga">Menu</a></li>
+                        <li><a href="gallery.html" class="text-white/40 hover:text-gold transition-colors text-sm" data-en="Gallery" data-so="Galarii">Gallery</a></li>
+                        <li><a href="reservation.html" class="text-white/40 hover:text-gold transition-colors text-sm" data-en="Reservations" data-so="Kaydka">Reservations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-6" data-en="Opening Hours" data-so="Saacadaha">Opening Hours</h4>
+                    <ul class="space-y-3 text-sm text-white/40">
+                        <li class="flex justify-between"><span data-en="Monday - Thursday" data-so="Isniin - Khamiis">Monday - Thursday</span><span class="text-white/60">8AM - 10PM</span></li>
+                        <li class="flex justify-between"><span data-en="Friday - Saturday" data-so="Jumaayo - Sabti">Friday - Saturday</span><span class="text-white/60">8AM - 11PM</span></li>
+                        <li class="flex justify-between"><span data-en="Sunday" data-so="Axad">Sunday</span><span class="text-white/60">9AM - 10PM</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-6" data-en="Follow Us" data-so="Nasoo Raac">Follow Us</h4>
+                    <div class="flex gap-3 mb-6">
+                        <a href="#" class="w-11 h-11 bg-white/5 rounded-xl flex items-center justify-center hover:bg-gold hover:text-white transition-all border border-white/10 text-white/60"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-11 h-11 bg-white/5 rounded-xl flex items-center justify-center hover:bg-gold hover:text-white transition-all border border-white/10 text-white/60"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-11 h-11 bg-white/5 rounded-xl flex items-center justify-center hover:bg-gold hover:text-white transition-all border border-white/10 text-white/60"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-11 h-11 bg-white/5 rounded-xl flex items-center justify-center hover:bg-gold hover:text-white transition-all border border-white/10 text-white/60"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="Email" class="flex-1 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:ring-2 focus:ring-gold/50 focus:border-gold outline-none transition-all placeholder-white/30 text-white">
+                        <button type="submit" class="w-10 h-10 bg-gradient-to-r from-gold to-gold-dark rounded-xl flex items-center justify-center text-white hover:shadow-lg hover:shadow-gold/30 transition-all flex-shrink-0"><i class="fas fa-paper-plane text-sm"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-white/30 text-sm">&copy; 2024 Liido Restaurant & Seafood. All rights reserved.</p>
+                <div class="flex gap-6 text-white/30 text-sm">
+                    <a href="#" class="hover:text-gold transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-gold transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/252615551234?text=Hello%2C%20I%20would%20like%20to%20reserve%20a%20table" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30 hover:scale-110 transition-all duration-300 group">
+        <i class="fab fa-whatsapp text-2xl group-hover:scale-110 transition-transform"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-gradient-to-r from-gold to-gold-dark rounded-full flex items-center justify-center text-white shadow-lg shadow-gold/30 opacity-0 pointer-events-none hover:scale-110 transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

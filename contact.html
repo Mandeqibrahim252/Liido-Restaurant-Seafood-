@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Liido Restaurant & Seafood - Get in touch for reservations, inquiries, or feedback.">
+    <title>Contact | Liido Restaurant & Seafood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        somali: { blue: '#003893', 'blue-dark': '#002066', 'blue-light': '#4169E1', sky: '#6CB4EE' },
+                        gold: { DEFAULT: '#D4AF37', light: '#F0D060', dark: '#B8960C' },
+                    },
+                    fontFamily: { display: ['Playfair Display', 'serif'], body: ['Inter', 'sans-serif'], somali: ['Amiri', 'serif'] },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-white font-body transition-colors duration-500">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-somali-blue transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-4 group">
+                    <div class="w-14 h-14 relative"><svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="48" fill="none" stroke="url(#goldGradC)" stroke-width="1.5" opacity="0.5"/><circle cx="50" cy="50" r="38" fill="url(#goldGradC)"/><g transform="translate(50,42)" fill="white"><path d="M-12,-15 L-12,15 M-16,-15 L-16,-5 Q-16,0 -12,0 M-8,-15 L-8,-5 Q-8,0 -12,0" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M10,-15 L10,15 M10,-15 Q16,-10 16,0 L10,5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><circle cx="50" cy="78" r="2" fill="white" opacity="0.8"/><defs><linearGradient id="goldGradC" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#F0D060"/><stop offset="50%" style="stop-color:#D4AF37"/><stop offset="100%" style="stop-color:#B8960C"/></linearGradient></defs></svg></div>
+                    <div><h1 class="font-display text-2xl font-bold text-white leading-none tracking-[0.15em]">LIIDO</h1><div class="flex items-center gap-1 mt-0.5"><div class="h-px w-4 bg-gradient-to-r from-transparent to-gold/60"></div><p class="text-[9px] text-gold tracking-[0.25em] uppercase font-light">Restaurant & Seafood</p><div class="h-px w-4 bg-gradient-to-l from-transparent to-gold/60"></div></div></div>
+                </a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Home</a>
+                    <a href="about.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">About</a>
+                    <a href="menu.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Menu</a>
+                    <a href="gallery.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Gallery</a>
+                    <a href="testimonials.html" class="nav-link text-white/80 hover:text-gold text-sm font-medium transition-colors">Reviews</a>
+                    <a href="contact.html" class="nav-link text-gold text-sm font-medium transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center bg-white/10 backdrop-blur-sm rounded-full p-1">
+                        <button id="langEN" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-gold text-white" data-lang="en">EN</button>
+                        <button id="langSO" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold transition-all text-white/60" data-lang="so">SO</button>
+                    </div>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-gold/20 transition-all"><i class="fas fa-moon" id="themeIcon"></i></button>
+                    <a href="reservation.html" class="hidden sm:inline-flex px-5 py-2.5 bg-gold text-white rounded-full text-sm font-semibold hover:bg-gold-dark transition-all hover:scale-105 shadow-lg shadow-gold/25">Reserve</a>
+                    <button id="mobileToggle" class="lg:hidden w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white"><i class="fas fa-bars" id="mobileIcon"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="lg:hidden max-h-0 overflow-hidden transition-all duration-500 bg-somali-blue-dark/95 backdrop-blur-xl">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Home</a>
+                <a href="about.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">About</a>
+                <a href="menu.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Menu</a>
+                <a href="gallery.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Gallery</a>
+                <a href="testimonials.html" class="block text-white/80 hover:text-gold py-2 text-sm font-medium mobile-nav-link">Reviews</a>
+                <a href="contact.html" class="block text-gold py-2 text-sm font-medium mobile-nav-link">Contact</a>
+                <a href="reservation.html" class="block bg-gold text-white text-center py-3 rounded-xl text-sm font-semibold mt-4">Reserve a Table</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-somali-blue via-somali-blue-dark to-blue-950 relative overflow-hidden">
+        <div class="absolute inset-0"><div class="absolute top-20 left-20 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <span class="text-gold font-semibold text-sm tracking-widest uppercase">Contact Us</span>
+                <h1 class="font-display text-5xl sm:text-6xl font-bold mt-3 mb-4 text-white">Get in <span class="text-gold">Touch</span></h1>
+                <p class="text-white/60 max-w-2xl mx-auto">We'd love to hear from you. Reach out for reservations, inquiries, or feedback.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="py-24 bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Contact Info -->
+                <div class="space-y-6 reveal-left">
+                    <div class="bg-white dark:bg-white/5 rounded-3xl p-6 border border-gray-100 dark:border-white/10 hover:border-gold/30 transition-all">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4"><i class="fas fa-location-dot text-gold text-xl"></i></div>
+                        <h3 class="font-semibold text-lg mb-1 dark:text-white">Address</h3>
+                        <p class="text-gray-500 dark:text-white/40 text-sm">Liido Beach Road, Mogadishu, Somalia</p>
+                    </div>
+                    <div class="bg-white dark:bg-white/5 rounded-3xl p-6 border border-gray-100 dark:border-white/10 hover:border-gold/30 transition-all">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4"><i class="fas fa-phone text-gold text-xl"></i></div>
+                        <h3 class="font-semibold text-lg mb-1 dark:text-white">Phone</h3>
+                        <p class="text-gray-500 dark:text-white/40 text-sm">+252 61 555 1234</p>
+                        <p class="text-gray-500 dark:text-white/40 text-sm">+252 61 555 5678</p>
+                    </div>
+                    <div class="bg-white dark:bg-white/5 rounded-3xl p-6 border border-gray-100 dark:border-white/10 hover:border-gold/30 transition-all">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-4"><i class="fas fa-envelope text-gold text-xl"></i></div>
+                        <h3 class="font-semibold text-lg mb-1 dark:text-white">Email</h3>
+                        <p class="text-gray-500 dark:text-white/40 text-sm">info@liidorestaurant.com</p>
+                        <p class="text-gray-500 dark:text-white/40 text-sm">reservations@liidorestaurant.com</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-12 h-12 bg-white dark:bg-white/5 rounded-xl flex items-center justify-center border border-gray-100 dark:border-white/10 hover:bg-gold hover:text-white hover:border-gold transition-all text-gold"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-12 h-12 bg-white dark:bg-white/5 rounded-xl flex items-center justify-center border border-gray-100 dark:border-white/10 hover:bg-gold hover:text-white hover:border-gold transition-all text-gold"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-12 h-12 bg-white dark:bg-white/5 rounded-xl flex items-center justify-center border border-gray-100 dark:border-white/10 hover:bg-gold hover:text-white hover:border-gold transition-all text-gold"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-12 h-12 bg-white dark:bg-white/5 rounded-xl flex items-center justify-center border border-gray-100 dark:border-white/10 hover:bg-gold hover:text-white hover:border-gold transition-all text-gold"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="lg:col-span-2 reveal-right">
+                    <div class="rounded-3xl overflow-hidden h-[500px] border border-gray-100 dark:border-white/10 shadow-xl">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.5!2d45.3!3d2.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMnMtMDUwMDAwMCNDADA6MDA6MDAw!5e0!3m2!1sen!2sso!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="Liido Restaurant Location"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-somali-blue-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1"><div class="flex items-center gap-4 mb-4"><div class="w-12 h-12 relative"><svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="38" fill="url(#goldGradCF)"/><g transform="translate(50,42)" fill="white"><path d="M-12,-15 L-12,15 M-16,-15 L-16,-5 Q-16,0 -12,0 M-8,-15 L-8,-5 Q-8,0 -12,0" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M10,-15 L10,15 M10,-15 Q16,-10 16,0 L10,5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><circle cx="50" cy="78" r="2" fill="white" opacity="0.8"/><defs><linearGradient id="goldGradCF" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#F0D060"/><stop offset="50%" style="stop-color:#D4AF37"/><stop offset="100%" style="stop-color:#B8960C"/></linearGradient></defs></svg></div><div><h3 class="font-display text-xl font-bold tracking-[0.15em]">LIIDO</h3><div class="flex items-center gap-1"><div class="h-px w-3 bg-gradient-to-r from-transparent to-gold/60"></div><p class="text-gold text-[9px] tracking-[0.25em] uppercase font-light">Restaurant & Seafood</p><div class="h-px w-3 bg-gradient-to-l from-transparent to-gold/60"></div></div></div></div></div>
+                <div><h4 class="font-semibold text-lg mb-4">Quick Links</h4><ul class="space-y-3"><li><a href="index.html" class="text-white/50 hover:text-gold transition-colors text-sm">Home</a></li><li><a href="about.html" class="text-white/50 hover:text-gold transition-colors text-sm">About</a></li><li><a href="menu.html" class="text-white/50 hover:text-gold transition-colors text-sm">Menu</a></li></ul></div>
+                <div><h4 class="font-semibold text-lg mb-4">Hours</h4><ul class="space-y-3 text-sm text-white/50"><li class="flex justify-between"><span>Mon-Thu</span><span>8AM-10PM</span></li><li class="flex justify-between"><span>Fri-Sat</span><span>8AM-11PM</span></li></ul></div>
+                <div><h4 class="font-semibold text-lg mb-4">Follow Us</h4><div class="flex gap-3"><a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-gold transition-all"><i class="fab fa-facebook-f"></i></a><a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-gold transition-all"><i class="fab fa-instagram"></i></a></div></div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center"><p class="text-white/40 text-sm">&copy; 2024 Liido Restaurant & Seafood. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/252615551234" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30 hover:scale-110 transition-all"><i class="fab fa-whatsapp text-2xl"></i></a>
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-gold rounded-full flex items-center justify-center text-white shadow-lg shadow-gold/30 opacity-0 pointer-events-none hover:scale-110 transition-all"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
